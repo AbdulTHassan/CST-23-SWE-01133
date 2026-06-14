@@ -1,246 +1,356 @@
-
-<?php
-error_reporting(0);
-include('includes/config.php');
-?>
 <!DOCTYPE html>
 <html lang="zxx">
-
 <head>
-	<title>Blood Bank Donar Management System | Home Page</title>
-	
-	<script>
-		addEventListener("load", function () {
-			setTimeout(hideURLbar, 0);
-		}, false);
-
-		function hideURLbar() {
-			window.scrollTo(0, 1);
-		}
-	</script>
-	<!--// Meta tag Keywords -->
-
-	<!-- Custom-Files -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<!-- Bootstrap-Core-CSS -->
-	<link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
-	<!-- Style-CSS -->
-	<link rel="stylesheet" href="css/fontawesome-all.css">
-	<!-- Font-Awesome-Icons-CSS -->
-	<!-- //Custom-Files -->
-
-	<!-- Web-Fonts -->
-	<link href="//fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&amp;subset=cyrillic,cyrillic-ext,greek,greek-ext,latin-ext,vietnamese"
-	    rel="stylesheet">
-	<link href="//fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i&amp;subset=cyrillic,cyrillic-ext,greek,greek-ext,latin-ext,vietnamese"
-	    rel="stylesheet">
-	<!-- //Web-Fonts -->
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Blood Bank Donor Management System | Home Page</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome & Google Fonts (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-	<?php include('includes/header.php');?>
 
-	<!-- banner -->
-	<div class="slider">
-		<div class="callbacks_container">
-			<ul class="rslides callbacks callbacks1" id="slider4">
-				<li>
-					<div class="banner-top1">
-						<div class="banner-info_agile_w3ls">
-							<div class="container">
-								<h3>Blood bank services that you
-									<span>can trust</span>
-								</h3>
-								
-							</div>
-						</div>
-					</div>
-				</li>
-				<li>
-					<div class="banner-top2">
-						<div class="banner-info_agile_w3ls">
-							<div class="container">
-								<h3>One Blood Donation Save three Lives
-									<span>every day</span>
-								</h3>
-						
-							</div>
-						</div>
-					</div>
-				</li>
-				<li>
-					<div class="banner-top3">
-						<div class="banner-info_agile_w3ls">
-							<div class="container">
-						<!-- 		<h3>"Sometimes money cannot save life
-									<span>but donated blood can</span>
-								</h3> -->
-				
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<!-- //banner -->
-	<div class="clearfix"></div>
+<!-- ===== HEADER (standalone without PHP) ===== -->
+<header class="site-header">
+    <div class="container header-container">
+        <div class="logo">
+            <h1>Blood<span style="color:#ffd966">Bank</span></h1>
+            <p>Donor Management System</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Donors</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#" class="btn-donate-header" id="navDonateBtn">Become Donor</a></li>
+        </ul>
+    </div>
+</header>
 
-	<!-- banner bottom -->
-	<div class="banner-bottom py-5">
-		<div class="d-flex container py-xl-3 py-lg-3">
-			<div class="banner-left-bottom-w3ls offset-lg-2 offset-md-1">
-				<h3 class="text-white my-3">High professional doctors</h3>
-				<p>all specialists have extensive practical experience and regularly training courses in educational centers of the
-					world</p>
-			</div>
-			<div class="button">
-				<a href="about.php" class="w3ls-button-agile">Read More
-					<i class="fas fa-hand-point-right"></i>
-				</a>
-			</div>
-		</div>
-	</div>
-	<!-- //banner bottom -->
-	<!-- blog -->
-	<div class="blog-w3ls py-5" id="blog">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="w3ls-titles text-center mb-5">
-				<h3 class="title text-white">Some of the Donar</h3>
-				<span>
-					<i class="fas fa-user-md text-white"></i>
-				</span>
-			</div>
-			<div class="row package-grids mt-5">
-				<?php 
-$status=1;
-$sql = "SELECT * from tblblooddonars where status=:status order by rand() limit 6";
-$query = $dbh -> prepare($sql);
-$query->bindParam(':status',$status,PDO::PARAM_STR);
-$query->execute();
-$results=$query->fetchAll(PDO::FETCH_OBJ);
-$cnt=1;
-if($query->rowCount() > 0)
-{
-foreach($results as $result)
-{ ?>
-				<div class="col-md-4 pricing" style="margin-top:2%;">
-					
-					<div class="price-top">
-					
-							<img src="images/blood-donor.jpg" alt="" class="img-fluid" />
-					
-						<h3><?php echo htmlentities($result->FullName);?>
-						</h3>
-					</div>
-					<div class="price-bottom p-4">
-						<h4 class="text-dark mb-3">Gender: <?php echo htmlentities($result->Gender);?></h4>
-						<p class="card-text"><b>Blood Group :</b> <?php echo htmlentities($result->BloodGroup);?></p>
-						
-						<a class="btn btn-primary" style="color:#fff" href="contact-blood.php?cid=<?php echo $result->id;?>">Request</a>
-					</div>
-				</div><?php }} ?>
-			
-			
-			</div>
-		</div>
-	</div>
-	<!-- //blog -->
+<!-- ===== SLIDER (manual responsive slides) ===== -->
+<div class="slider">
+    <div class="callbacks_container">
+        <ul class="rslides callbacks callbacks1" id="slider4">
+            <li>
+                <div class="banner-top1">
+                    <div class="banner-info_agile_w3ls">
+                        <div class="container">
+                            <h3>Blood bank services that you<br><span>can trust</span></h3>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="banner-top2">
+                    <div class="banner-info_agile_w3ls">
+                        <div class="container">
+                            <h3>One Blood Donation Save three Lives<br><span>every day</span></h3>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="banner-top3">
+                    <div class="banner-info_agile_w3ls">
+                        <div class="container">
+                            <h3>"Sometimes money cannot save life<br><span>but donated blood can</span></h3>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
 
-	<!-- treatments -->
-	<div class="screen-w3ls py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="w3ls-titles text-center mb-5">
-				<h3 class="title">BLOOD GROUPS</h3>
-				<span>
-					<i class="fas fa-user-md"></i>
-				</span>
-				<p class="mt-2">blood group of any human being will mainly fall in any one of the following groups..</p>
-			</div>
-			<div class="row">
+<!-- ===== BANNER BOTTOM ===== -->
+<div class="banner-bottom">
+    <div class="container d-flex">
+        <div class="banner-left-bottom-w3ls">
+            <h3 class="text-white">High professional doctors</h3>
+            <p class="text-white">all specialists have extensive practical experience and regularly training courses in educational centers of the world</p>
+        </div>
+        <div class="button">
+            <a href="#" class="w3ls-button-agile">Read More <i class="fas fa-hand-point-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== DONORS SECTION (Dynamic with JavaScript donor list) ===== -->
+<div class="blog-w3ls py-5" id="blog">
+    <div class="container">
+        <div class="w3ls-titles text-center mb-5">
+            <h3 class="title">Some of the Donors</h3>
+            <span><i class="fas fa-user-md"></i></span>
+        </div>
+        <div class="row package-grids" id="donorsContainer">
+            <!-- donors will be injected via JS (mock data from original concept) -->
+        </div>
+    </div>
+</div>
+
+<!-- ===== BLOOD GROUPS SECTION ===== -->
+<div class="screen-w3ls">
+    <div class="container">
+        <div class="w3ls-titles text-center mb-5">
+            <h3 class="title">BLOOD GROUPS</h3>
+            <span><i class="fas fa-user-md"></i></span>
+            <p class="mt-2">blood group of any human being will mainly fall in any one of the following groups..</p>
+        </div>
+        <div class="row">
             <div class="col-lg-6">
-               
                 <ul>
-                
-                
-<li>A positive or A negative</li>
-<li>B positive or B negative</li>
-<li>O positive or O negative</li>
-<li>AB positive or AB negative.</li>
+                    <li>A positive or A negative</li>
+                    <li>B positive or B negative</li>
+                    <li>O positive or O negative</li>
+                    <li>AB positive or AB negative.</li>
                 </ul>
                 <p>A healthy diet helps ensure a successful blood donation, and also makes you feel better! Check out the following recommended foods to eat prior to your donation.</p>
             </div>
             <div class="col-lg-6">
-                <img class="img-fluid rounded" src="images/blood-donor (1).jpg" alt="">
+                <img class="img-fluid rounded" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e63946'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EBlood Drop%3C/text%3E%3C/svg%3E" alt="Blood donor illustration" style="border-radius: 16px;">
             </div>
         </div>
-
-        <div class="row mb-4">
+        <div class="row mb-4" style="margin-top: 30px;">
             <div class="col-md-8">
-            <h4 style="padding-top: 30px;">UNIVERSAL DONORS AND RECIPIENTS</h4>
-                <p>
-The most common blood type is O, followed by type A.
-
-Type O individuals are often called "universal donors" since their blood can be transfused into persons with any blood type. Those with type AB blood are called "universal recipients" because they can receive blood of any type.</p>
+                <h4>UNIVERSAL DONORS AND RECIPIENTS</h4>
+                <p>The most common blood type is O, followed by type A. Type O individuals are often called "universal donors" since their blood can be transfused into persons with any blood type. Those with type AB blood are called "universal recipients" because they can receive blood of any type.</p>
             </div>
-            <div class="col-md-4" style="padding-top: 30px;"> 
-    
-                <a class="btn btn-lg btn-secondary btn-block login-button ml-lg-5 mt-lg-0 mt-4 mb-lg-0 mb-3" data-toggle="modal" data-target="#exampleModalCenter1" href="#" data-toggle="modal" data-target="#exampleModalCenter1"> Become a Donar</a>
+            <div class="col-md-4" style="padding-top: 15px;"> 
+                <a class="btn-secondary" id="becomeDonorBtnFooter" href="#" style="display: inline-block; text-align: center;"> Become a Donor</a>
             </div>
         </div>
-		</div>
-	</div>
-	<!-- //treatments -->
+    </div>
+</div>
 
-	<!-- footer -->
-	<?php include('includes/footer.php');?>
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="logo" style="margin-bottom: 15px;">
+            <h3 style="color:#c00;">Blood Bank Care</h3>
+        </div>
+        <p>&copy; 2025 Blood Bank Donor Management System. All rights reserved. | Save Lives, Donate Blood</p>
+        <p><i class="fas fa-heart" style="color:#c00;"></i> Every drop counts</p>
+    </div>
+</footer>
 
+<!-- MODAL for Become Donor -->
+<div id="donorModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 style="color:#c00;">Register as Donor</h3>
+        <form id="donorForm">
+            <input type="text" placeholder="Full Name" required id="fullName">
+            <select id="gender" required>
+                <option value="">Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <select id="bloodGroup" required>
+                <option value="">Blood Group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+            <button type="submit">Submit Request</button>
+        </form>
+        <p style="margin-top: 12px; font-size: 12px;" id="modalMsg"></p>
+    </div>
+</div>
 
-	<!-- Js files -->
-	<!-- JavaScript -->
-	<script src="js/jquery-2.2.3.min.js"></script>
-	<!-- Default-JavaScript-File -->
+<script>
+    // ----- SLIDER MANUAL (simple slide rotation) -----
+    (function() {
+        const slides = document.querySelectorAll('.callbacks1 li');
+        if(!slides.length) return;
+        let current = 0;
+        const total = slides.length;
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = 'none';
+                slide.style.position = 'absolute';
+            });
+            slides[index].style.display = 'block';
+            slides[index].style.position = 'relative';
+        }
+        function nextSlide() {
+            current = (current + 1) % total;
+            showSlide(current);
+            updateDots();
+        }
+        function updateDots() {
+            let dotsContainer = document.querySelector('.callbacks1_tabs');
+            if(!dotsContainer) {
+                dotsContainer = document.createElement('ul');
+                dotsContainer.className = 'callbacks1_tabs';
+                document.querySelector('.callbacks_container').appendChild(dotsContainer);
+            }
+            dotsContainer.innerHTML = '';
+            for(let i=0; i<total; i++) {
+                let li = document.createElement('li');
+                let a = document.createElement('a');
+                a.href = '#';
+                a.setAttribute('data-slide', i);
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    current = i;
+                    showSlide(current);
+                    updateDots();
+                });
+                li.appendChild(a);
+                if(i === current) li.classList.add('callbacks1_here');
+                dotsContainer.appendChild(li);
+            }
+        }
+        showSlide(0);
+        updateDots();
+        setInterval(nextSlide, 5000);
+        // next/prev custom buttons to match style
+        let prevBtn = document.createElement('a');
+        prevBtn.className = 'callbacks_nav prev';
+        prevBtn.innerText = 'Previous';
+        let nextBtn = document.createElement('a');
+        nextBtn.className = 'callbacks_nav next';
+        nextBtn.innerText = 'Next';
+        document.querySelector('.callbacks_container').appendChild(prevBtn);
+        document.querySelector('.callbacks_container').appendChild(nextBtn);
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            current = (current - 1 + total) % total;
+            showSlide(current);
+            updateDots();
+        });
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            current = (current + 1) % total;
+            showSlide(current);
+            updateDots();
+        });
+    })();
 
-	<!-- banner slider -->
-	<script src="js/responsiveslides.min.js"></script>
-	<script>
-		$(function () {
-			$("#slider4").responsiveSlides({
-				auto: true,
-				pager: true,
-				nav: true,
-				speed: 1000,
-				namespace: "callbacks",
-				before: function () {
-					$('.events').append("<li>before event fired.</li>");
-				},
-				after: function () {
-					$('.events').append("<li>after event fired.</li>");
-				}
-			});
-		});
-	</script>
-	<!-- //banner slider -->
+    // ----- MOCK DONORS (equivalent to PHP dynamic list) -----
+    const donorsData = [
+        { id: 1, FullName: "John Carter", Gender: "Male", BloodGroup: "O+" },
+        { id: 2, FullName: "Emily Watson", Gender: "Female", BloodGroup: "A+" },
+        { id: 3, FullName: "Michael Ray", Gender: "Male", BloodGroup: "B+" },
+        { id: 4, FullName: "Sophia Lee", Gender: "Female", BloodGroup: "AB+" },
+        { id: 5, FullName: "James Smith", Gender: "Male", BloodGroup: "O-" },
+        { id: 6, FullName: "Linda Brown", Gender: "Female", BloodGroup: "A-" }
+    ];
+    // random order and limit 6 already
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+    function renderDonors() {
+        const container = document.getElementById('donorsContainer');
+        if(!container) return;
+        const shuffled = shuffleArray([...donorsData]);
+        const limited = shuffled.slice(0,6);
+        container.innerHTML = '';
+        limited.forEach(donor => {
+            const col = document.createElement('div');
+            col.className = 'col-md-4 pricing';
+            col.style.marginTop = '2%';
+            col.innerHTML = `
+                <div class="price-top">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Ccircle cx='100' cy='60' r='40' fill='%23d9534f'/%3E%3Crect x='70' y='100' width='60' height='40' fill='%23b33'/%3E%3C/svg%3E" alt="donor avatar" class="img-fluid">
+                    <h3>${escapeHtml(donor.FullName)}</h3>
+                </div>
+                <div class="price-bottom p-4">
+                    <h4 class="text-dark mb-3">Gender: ${escapeHtml(donor.Gender)}</h4>
+                    <p class="card-text"><b>Blood Group :</b> ${escapeHtml(donor.BloodGroup)}</p>
+                    <a class="btn btn-primary request-btn" href="#" data-id="${donor.id}" data-name="${donor.FullName}">Request</a>
+                </div>
+            `;
+            container.appendChild(col);
+        });
+        // attach request events
+        document.querySelectorAll('.request-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const name = btn.getAttribute('data-name');
+                alert(`Request sent to ${name} for blood donation. Thank you for connecting!`);
+            });
+        });
+    }
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
 
-	<!-- fixed navigation -->
-	<script src="js/fixed-nav.js"></script>
-	<!-- //fixed navigation -->
+    // modal handling
+    const modal = document.getElementById('donorModal');
+    const openBtns = document.querySelectorAll('#navDonateBtn, #becomeDonorBtnFooter');
+    const closeModalSpan = document.querySelector('.close-modal');
+    function openModal() { modal.style.display = 'flex'; }
+    function closeModal() { modal.style.display = 'none'; }
+    openBtns.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); openModal(); }));
+    closeModalSpan.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    const donorForm = document.getElementById('donorForm');
+    const modalMsg = document.getElementById('modalMsg');
+    donorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const gender = document.getElementById('gender').value;
+        const bloodGroup = document.getElementById('bloodGroup').value;
+        if(!fullName || !gender || !bloodGroup) {
+            modalMsg.innerText = 'Please fill all fields';
+            modalMsg.style.color = 'red';
+            return;
+        }
+        // simulate adding donor (optional dynamic)
+        modalMsg.innerText = `Thank you ${fullName}! You're registered as a donor.`;
+        modalMsg.style.color = 'green';
+        donorForm.reset();
+        setTimeout(() => {
+            closeModal();
+            modalMsg.innerText = '';
+        }, 1800);
+        // optionally add donor to the list? but better maintain original array, not needed for demo
+        alert(`✅ ${fullName}, thank you for becoming a donor! Your blood type ${bloodGroup} can save lives.`);
+    });
 
-	<!-- smooth scrolling -->
-	<script src="js/SmoothScroll.min.js"></script>
-	<!-- move-top -->
-	<script src="js/move-top.js"></script>
-	<!-- easing -->
-	<script src="js/easing.js"></script>
-	<!--  necessary snippets for few javascript files -->
-	<script src="js/medic.js"></script>
+    // initialize donor cards
+    renderDonors();
 
-	<script src="js/bootstrap.js"></script>
-	<!-- Necessary-JavaScript-File-For-Bootstrap -->
-
-	<!-- //Js files -->
-
+    // additional fixed-nav / smooth scroll effect (lightweight)
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('.site-header');
+        if(window.scrollY > 50) header.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+        else header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+    });
+    // move top button (optional)
+    let moveTopBtn = document.createElement('button');
+    moveTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    moveTopBtn.style.position = 'fixed';
+    moveTopBtn.style.bottom = '30px';
+    moveTopBtn.style.right = '30px';
+    moveTopBtn.style.backgroundColor = '#c00';
+    moveTopBtn.style.color = 'white';
+    moveTopBtn.style.border = 'none';
+    moveTopBtn.style.borderRadius = '50%';
+    moveTopBtn.style.width = '45px';
+    moveTopBtn.style.height = '45px';
+    moveTopBtn.style.cursor = 'pointer';
+    moveTopBtn.style.zIndex = '999';
+    moveTopBtn.style.display = 'none';
+    document.body.appendChild(moveTopBtn);
+    moveTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 300) moveTopBtn.style.display = 'block';
+        else moveTopBtn.style.display = 'none';
+    });
+</script>
 </body>
-
 </html>
